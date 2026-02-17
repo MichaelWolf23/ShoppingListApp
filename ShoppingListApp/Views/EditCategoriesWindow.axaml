@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShoppingListApp.Views.EditCategoriesWindow"
+        xmlns:vm="using:ShoppingListApp.ViewModels"
+        x:DataType="vm:EditCategoriesViewModel"
+        Title="Управление категориями" Width="400" Height="300">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Добавить" Command="{Binding AddCategoryCommand}"/>
+            <Button Content="Удалить" Command="{Binding RemoveCategoryCommand}"/>
+            <Button Content="Закрыть" Click="CloseButton_Click"/>
+        </StackPanel>
+        
+        <ListBox ItemsSource="{Binding Categories}" 
+                 SelectedItem="{Binding SelectedCategory}"
+                 Margin="0,0,0,10"/>
+    </DockPanel>
+</Window>

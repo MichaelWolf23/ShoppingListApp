@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ShoppingListApp.ViewModels"
+        xmlns:converters="using:ShoppingListApp.Converters"
+        x:DataType="vm:MainWindowViewModel"
+        x:Class="ShoppingListApp.Views.MainWindow"
+        RequestedThemeVariant="Light"
+        Title="Список покупок" Width="800" Height="600">
+
+    <Window.Resources>
+        <converters:BoolToTextDecorationConverter x:Key="StrikethroughConverter"/>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Шапка -->
+        <Border DockPanel.Dock="Top" Padding="10" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Список покупок" FontSize="20" FontWeight="Bold"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="Итого: " VerticalAlignment="Center"/>
+                    <!-- Привязка к сумме чека (Урок 5) -->
+                    <TextBlock Text="{Binding TotalPrice, StringFormat={}{0:F2} руб.}" 
+                               FontSize="18" FontWeight="Bold" Foreground="Green"/>
+                    <Button Content="Категории" Command="{Binding OpenCategoriesCommand}"/>
+                    <Button Content="+ Товар" Command="{Binding AddProductCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список категорий (Урок 7 - Коллекции) -->
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Аккордеон для категории -->
+                        <Expander Header="{Binding Name}" IsExpanded="True">
+                            <ItemsControl ItemsSource="{Binding Products}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="5" Padding="10" Background="#2D2D2D" CornerRadius="5">
+                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                                <!-- Чекбокс "Куплено" -->
+                                                <CheckBox Grid.Column="0" 
+                                                          IsChecked="{Binding IsPurchased, Mode=TwoWay}"
+                                                          Margin="0,0,10,0"/>
+                        
+                                                <!-- Название товара -->
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding Name}"
+                                                           VerticalAlignment="Center"
+                                                           Margin="0,0,10,0"/>
+                        
+                                                <!-- Звездочка важности -->
+                                                <TextBlock Grid.Column="2" 
+                                                           Text="★" 
+                                                           Foreground="Gold"
+                                                           IsVisible="{Binding IsImportant}"
+                                                           Margin="0,0,10,0"/>
+                        
+                                                <!-- Цена -->
+                                                <TextBlock Grid.Column="3" 
+                                                           Text="{Binding Price, StringFormat='{0:F2} руб.'}"
+                                                           FontWeight="Bold"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
